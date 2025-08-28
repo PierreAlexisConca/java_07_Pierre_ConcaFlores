@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="{{ url_for('static', filename='css/output.css') }}" rel="stylesheet">
+    <title>Document</title>
+</head>
+
+
+<body>
+    <!--menu desplegable-->
+    <div>
+        <nav class="px-4 py-4 sm:flex sm:items-center sm:justify-between bg-red-700 text-white">
+            <section class="flex">
+                <button class="text-white bg-red-700 hover:bg-red-800 sm:hidden">
+
+
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <!--Icono de menu-->
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    <!--Icono de menu-->
+                    </svg>
+                </button>
+            </section>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                <button class="text-white hover:text-gray-300 px-4 py-2">inicio</button>
+                <button class="text-white hover:text-gray-300 px-4 py-2">Acerca de</button>
+                <button class="text-white hover:text-gray-300 px-4 py-2">Contacto</button>
+        </nav>
+    </div>
+    <!--Fin menu desplegable-->
+</body>
+
+
+
+
+<footer class="bg-red-700 text-white py-6 mt-8">
+    <div class="container mx-auto flex flex-col sm:flex-row items-center justify-between px-4 gap-4">
+        <div class="flex items-center gap-4">
+            <!-- Facebook Icon -->
+            <a href="#" aria-label="Facebook" class="hover:text-gray-300">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-7 h-7">
+                    <img src="{{ url_for('static', filename='image/facebook.jpeg') }}" alt="Facebook" class="w-7 h-7 rounded-full">
+                </svg>
+            </a>
+            <!-- Instagram Icon -->
+            <a href="#" aria-label="Instagram" class="hover:text-gray-300">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-7 h-7">
+                    <img src="{{ url_for('static', filename='image/instagram.jpeg') }}" alt="Instagram" class="w-7 h-7 rounded-full">
+                </svg>
+            </a>
+        </div>
+        <div class="text-center sm:text-left">
+            <p class="mb-1">Av. Principal 123, Ciudad, País</p>
+        </div>
+        <div>
+            <!-- Logo ejemplo -->
+            <img src="{{ url_for('static', filename='image/lobo insano.png') }}" alt="Logo Insano" class="h-10 w-auto">
+        </div>
+    </div>
+</footer>
+
+
+</html>
+
