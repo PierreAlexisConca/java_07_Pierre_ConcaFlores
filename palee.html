@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PALEES</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'palees-yellow': '#F4B400',
+                        'palees-blue': '#1a237e',
+                        'palees-gray': '#F5F5F5',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="bg-white shadow-md">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- LOGO con animación bounce -->
+            <div class="text-2xl font-bold text-palees-blue animate-bounce">PALEES</div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#inicio" class="text-gray-600 hover:text-gray-900">Inicio</a>
+                <a href="#" class="text-gray-600 hover:text-gray-900">Categorías</a>
+                <a href="#" class="text-gray-600 hover:text-gray-900">Ofertas</a>
+                <a href="#" class="text-gray-600 hover:text-gray-900">Contactanos</a>
+                <a href="#" class="text-gray-600 hover:text-gray-900">Mi cuenta</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <!-- ICONO con animación spin al pasar el mouse -->
+                <a href="#" class="text-gray-600 hover:text-gray-900">
+                    <svg class="w-6 h-6 hover:animate-spin" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="M3 1a1 1 0 011-1h12a1 1 0 011 1v1h-14V1zM18 4H2a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zM4 8a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1z">
+                        </path>
+                    </svg>
+                </a>
+                <a href="#"
+                    class="cart-btn bg-palees-yellow text-white rounded-full px-4 py-1 flex items-center space-x-1">
+                    <span>Carrito</span>
+                    <!-- ICONO con animación ping -->
+                    <svg class="w-4 h-4 relative">
+                        <circle class="absolute inline-flex h-3 w-3 rounded-full bg-white opacity-75 animate-ping" cx="10"
+                            cy="10" r="3"></circle>
+                        <path fill="currentColor" viewBox="0 0 20 20"
+                            d="M3 1a1 1 0 011-1h12a1 1 0 011 1v1h-14V1zM18 4H2a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zM4 8a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1z">
+                        </path>
+                    </svg>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <div id="page-container" class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-lg">
+            <!-- Content will be rendered here dynamically -->
+        </div>
+    </main>
+
+    <script>
+        const pages = {
+            'purchase-form': `
+                <h2 class="text-3xl font-bold mb-6 text-center text-gray-800">Finalizar Compra</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Form Section -->
+                    <div class="space-y-6">
+                        <h3 class="text-xl font-semibold text-gray-700">Información de Envío</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label for="fullName" class="block text-sm font-medium text-gray-700">Nombre completo</label>
+                                <input type="text" id="fullName" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-palees-blue focus:border-palees-blue">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700">Correo electrónico</label>
+                                <input type="email" id="email" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-palees-blue focus:border-palees-blue">
+                            </div>
+                            <div>
+                                <label for="address" class="block text-sm font-medium text-gray-700">Dirección</label>
+                                <input type="text" id="address" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-palees-blue focus:border-palees-blue">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label for="city" class="block text-sm font-medium text-gray-700">Ciudad</label>
+                                    <input type="text" id="city" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-palees-blue focus:border-palees-blue">
+                                </div>
+                                <div>
+                                    <label for="zip" class="block text-sm font-medium text-gray-700">Código postal</label>
+                                    <input type="text" id="zip" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-palees-blue focus:border-palees-blue">
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3 class="text-xl font-semibold text-gray-700 mt-8">Información de Pago</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label for="cardName" class="block text-sm font-medium text-gray-700">Nombre en la tarjeta</label>
+                                <input type="text" id="cardName" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-palees-blue focus:border-palees-blue">
+                            </div>
+                            <div>
+                                <label for="cardNumber" class="block text-sm font-medium text-gray-700">Número de tarjeta</label>
+                                <input type="text" id="cardNumber" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-palees-blue focus:border-palees-blue">
+                            </div>
+                            <div class="grid grid-cols-3 gap-4">
+                                <div class="col-span-2">
+                                    <label for="expiry" class="block text-sm font-medium text-gray-700">Fecha de expiración (MM/YY)</label>
+                                    <input type="text" id="expiry" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-palees-blue focus:border-palees-blue">
+                                </div>
+                                <div>
+                                    <label for="cvv" class="block text-sm font-medium text-gray-700">CVV</label>
+                                    <input type="text" id="cvv" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-palees-blue focus:border-palees-blue">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Summary Section -->
+                    <div class="bg-palees-gray p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-gray-700 mb-4">Resumen del pedido</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-4">
+                                <img src="https://placehold.co/80x80/d1d5db/4b5563?text=Jeans" alt="Jeans" class="w-20 h-20 rounded-lg">
+                                <div>
+                                    <p class="font-medium text-gray-800">Jeans skinny azul</p>
+                                    <p class="text-sm text-gray-500">Cantidad: 1</p>
+                                </div>
+                                <span class="ml-auto font-medium text-gray-900">$1,799.00</span>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <img src="https://placehold.co/80x80/d1d5db/4b5563?text=Chaqueta" alt="Jacket" class="w-20 h-20 rounded-lg">
+                                <div>
+                                    <p class="font-medium text-gray-800">Chaqueta negra</p>
+                                    <p class="text-sm text-gray-500">Cantidad: 1</p>
+                                </div>
+                                <span class="ml-auto font-medium text-gray-900">$1,599.00</span>
+                            </div>
+                        </div>
+                        <div class="border-t border-gray-300 mt-6 pt-4 space-y-2">
+                            <div class="flex justify-between text-gray-700">
+                                <span>Subtotal</span>
+                                <span>$3,398.00</span>
+                            </div>
+                            <div class="flex justify-between text-gray-700">
+                                <span>Impuesto</span>
+                                <span>$512.00</span>
+                            </div>
+                            <div class="flex justify-between font-bold text-lg text-gray-900">
+                                <span>Total</span>
+                                <span>$3,910.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-center mt-8">
+                    <!-- BOTÓN pagar con animación pulse -->
+                    <button id="pay-btn" class="bg-palees-yellow text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-yellow-600 transition-colors animate-pulse">
+                        Pagar
+                    </button>
+                </div>
+            `
+        };
+
+        function renderPage(pageId) {
+            const container = document.getElementById('page-container');
+            if (container) {
+                container.innerHTML = pages[pageId];
+                attachEventListeners();
+            }
+        }
+
+        function attachEventListeners() {
+            const payBtn = document.getElementById('pay-btn');
+            if (payBtn) {
+                payBtn.addEventListener('click', () => {
+                    alert("Compra procesada 🎉");
+                });
+            }
+        }
+
+        // Initial render
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPage('purchase-form');
+        });
+    </script>
+</body>
+</html>
